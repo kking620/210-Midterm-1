@@ -228,14 +228,19 @@ public:
 };
 
 int main() {
+    srand(time(0));
+
     DoublyLinkedList list;
-    int size = rand() % 
+    int size = rand() % (MAX_LS-MIN_LS+1) + MIN_LS;
 
+    for (int i = 0; i < size; ++i)
+        list.push_back(rand() % (MAX_NR-MIN_NR+1) + MIN_NR);
 
+    cout << "List forward: "; 
     list.print();
 
+    cout << "Every other element in the list: ";
     list.every_other_element();
 
-    
     return 0;
 }
