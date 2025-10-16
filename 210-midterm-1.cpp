@@ -1,4 +1,6 @@
 #include <iostream>
+#include <ctime>
+#include <cstdlib>
 using namespace std;
 
 const int MIN_NR = 10, MAX_NR = 99, MIN_LS = 5, MAX_LS = 20;
@@ -176,6 +178,28 @@ public:
             delete temp;
         }
     }
+    
+    void every_other_element() {
+        Node* current = head;
+        int count = 1;
+        
+        if(!current) {
+            cout << "List is empty.\n";
+            return;
+        }
+
+        while (current) {
+            if (count % 2 != 0) {
+                cout << current->data << " ";
+            }
+
+            current = current->next;
+            count++;
+        }
+
+        cout << endl;
+    }
+    
     void print() {
         Node* current = head;
         if (!current) {
@@ -204,7 +228,13 @@ public:
 };
 
 int main() {
-    cout << MIN_NR + MIN_LS + MAX_NR + MAX_LS;  // dummy statement to avoid compiler warning
+    DoublyLinkedList list;
+    int size = rand() % 
+
+
+    list.print();
+
+    list.every_other_element();
 
     
     return 0;
